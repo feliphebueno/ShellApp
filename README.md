@@ -1,41 +1,41 @@
 # Basic Python/Django App
 
-Faaala, velhinho, segue aqui um guia rápido sobre como configurar e rodar essa app:
+Hey there! Here’s a quick guide on how to set up and run this app:
 
 ### Setup
 
-1. Baixe o [Docker](https://www.docker.com/get-started/) e instale
-2. Execute o Docker build:
+1. Download and install [Docker](https://www.docker.com/get-started/)
+2. Build the Docker image:
   ```bash
   docker-compose build
   ```
-1. inicie o container:
+3. Start the container:
   ```bash
   docker-compose up -d
   ```
-1. Execute esse comando pra fazer o setup do Django com as migrations do BD e pra criar um usuário root pro  Django admin
+4. Run this command to set up Django with the database migrations and create a root user for the Django admin:
   ```bash
   docker exec -it shell_app_django-app_1 ./bin/container_setup.sh
   ```
-1. Agora já pode acessar a app em http://localhost:8000/
-2. Pra acessar o admin vc vai em http://localhost:8000/admin/ e use essas credenciais:
+5. Now you can access the app at http://localhost:8000/
+6. To access the admin panel, go to http://localhost:8000/admin/ and use these credentials:
     * User: root
     * Pass: admin
 
 
-### Utilização
-Se você quiser executar algum comando dentro do container:
+### Usage
+If you want to run any command inside the container:
 ```
-docker exec -it shell_app_django-app_1 <comando-linux-aqui>
+docker exec -it shell_app_django-app_1 <linux-command-here>
 ```
 
-# Serviços neste projeto
-| Service        | Port  | Name         | 
-|-----------------|------|--------------|
-| Django App      | 8000 | django-app   |
-| Postgres Server | 5432 | postgres-app |
+# Services in this project
+| Service        | Port  | Name         |
+|----------------|-------|-------------|
+| Django App     | 8000  | django-app  |
+| Postgres Server| 5432  | postgres-app|
 
-Caso você queira conectar aplicativos externos pra acessar o DB tipo o HeidiSQL por exemplo, vc pode usar as info:
+If you want to connect external applications to access the DB (like HeidiSQL, for example), you can use this info:
 ```
 host: localhost
 port: 5432

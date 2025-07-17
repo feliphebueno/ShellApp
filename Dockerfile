@@ -2,7 +2,7 @@ ARG BASE_IMAGE=python:3.13-slim-bookworm
 ARG APP_FOLDER=/var/www/app
 
 FROM ${BASE_IMAGE} AS base_builder
-# ARG KNOWN_HOSTS
+ARG KNOWN_HOSTS
 
 RUN : "---------- install OS libs ----------" \
     && apt-get update -y \
