@@ -15,7 +15,7 @@ Hey there! Here’s a quick guide on how to set up and run this app:
   ```
 4. Run this command to set up Django with the database migrations and create a root user for the Django admin:
   ```bash
-  docker exec -it shell_app_django-app_1 ./bin/container_setup.sh
+  docker exec -it shell_app_django-app_1 ./etc/container_setup.sh
   ```
 5. Now you can access the app at http://localhost:8000/
 6. To access the admin panel, go to http://localhost:8000/admin/ and use these credentials:

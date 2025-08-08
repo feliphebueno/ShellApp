@@ -1,25 +1,32 @@
 services:
-  django-app:
+  django-shell:
     stdin_open: true
     tty: true
     image: shell_app:latest
     build:
       context: .
+      dockerfile: Dockerfile
+      args:
+        ENVIRONMENT: development
     environment:
-      - DJANGO_SETTINGS_MODULE=shell.settings
+      - DJANGO_SETTINGS_MODULE=config.settings
+      - ENVIRONMENT=development
     init: true
     ports:
       - "8000:8000"
     volumes:
-      - .:/var/www/app
-  postgres-app:
+      - .:/var/www/shell
+      - ./etc/entrypoint.sh:/entrypoint.sh
+      - ./etc/health_check.sh:/health_check.sh
+    command: django
+  postgres-shell:
     image: postgres:15
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=app_db
+      - POSTGRES_DB=shell_db
     ports:
-      - "5432:5432"
+      - "8001:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
